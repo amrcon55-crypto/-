@@ -1,0 +1,95 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر ألعاب الأطفال</title>
+    <link rel="stylesheet" href="style.css">
+ </head>
+<body>
+    <header>
+        <h1>متجر ألعاب الأطفال</h1>
+        <p>أفضل الألعاب للأطفال من جميع الأعمار</p>
+    </header>
+    <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#products">المنتجات</a>
+        <a href="#about">عن المتجر</a>
+        <a href="#contact">اتصل بنا</a>
+        <div id="cart-icon" onclick="showCart()">سلة التسوق (<span id="cart-count">0</span>)</div>
+    </nav>
+    <div class="container" id="home">
+        <h2>مرحباً بكم في متجر ألعاب الأطفال</h2>
+        <p>نحن نقدم مجموعة واسعة من الألعاب الترفيهية والتعليمية للأطفال. اختر ما يناسب طفلك!</p>
+    </div>
+    <div class="container" id="products">
+        <h2>المنتجات</h2>
+        <div class="products-grid">
+            <div class="product" data-name="لعبة لوحية تعليمية" data-price="50">
+                <img src="https://images.unsplash.com/photo-1558877385-1199c1b3b5b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="لعبة لوحية تعليمية">
+                <h3>لعبة لوحية تعليمية</h3>
+                <p>لعبة تساعد الأطفال على تعلم الأرقام والألوان.</p>
+                <p class="price">السعر: 50 جنيه مصري</p>
+                <button onclick="addToCart(this)">أضف إلى السلة</button>
+            </div>
+            <div class="product" data-name="ألغاز الأشكال" data-price="30">
+                <img src="https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="ألغاز الأشكال">
+                <h3>ألغاز الأشكال</h3>
+                <p>ألغاز ممتعة لبناء المهارات الحركية.</p>
+                <p class="price">السعر: 30 جنيه مصري</p>
+                <button onclick="addToCart(this)">أضف إلى السلة</button>
+            </div>
+            <div class="product" data-name="لعبة بناء الكتل" data-price="40">
+                <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="لعبة بناء الكتل">
+                <h3>لعبة بناء الكتل</h3>
+                <p>كتل ملونة لبناء الخيال.</p>
+                <p class="price">السعر: 40 جنيه مصري</p>
+                <button onclick="addToCart(this)">أضف إلى السلة</button>
+            </div>
+            <div class="product" data-name="لعبة لوحية مغامرات" data-price="60">
+                <img src="https://images.unsplash.com/photo-1558877385-1199c1b3b5b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="لعبة لوحية مغامرات">
+                <h3>لعبة لوحية مغامرات</h3>
+                <p>مغامرات مثيرة للأطفال.</p>
+                <p class="price">السعر: 60 جنيه مصري</p>
+                <button onclick="addToCart(this)">أضف إلى السلة</button>
+            </div>
+            <div class="product" data-name="ألغاز متقدمة" data-price="35">
+                <img src="https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="ألغاز متقدمة">
+                <h3>ألغاز متقدمة</h3>
+                <p>ألغاز للأطفال الأكبر سناً.</p>
+                <p class="price">السعر: 35 جنيه مصري</p>
+                <button onclick="addToCart(this)">أضف إلى السلة</button>
+            </div>
+            <div class="product" data-name="لعبة بناء كبيرة" data-price="70">
+                <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="لعبة بناء كبيرة">
+                <h3>لعبة بناء كبيرة</h3>
+                <p>كتل أكبر لبناء مشاريع كبيرة.</p>
+                <p class="price">السعر: 70 جنيه مصري</p>
+                <button onclick="addToCart(this)">أضف إلى السلة</button>
+            </div>
+        </div>
+    </div>
+    <div class="container" id="about">
+        <h2>عن المتجر</h2>
+        <p>متجرنا متخصص في تقديم ألعاب آمنة وممتعة للأطفال. نحن نضمن جودة المنتجات ونقدم خدمة عملاء ممتازة.</p>
+    </div>
+    <div class="container" id="contact">
+        <h2>اتصل بنا</h2>
+        <p>البريد الإلكتروني: info@kidstoys.com</p>
+        <p>الهاتف: 123-456-7890</p>
+    </div>
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2>سلة التسوق</h2>
+            <ul id="cart-items"></ul>
+            <p>إجمالي: <span id="total-price">0</span> جنيه مصري</p>
+            <button onclick="checkout()">الدفع</button>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2023 متجر ألعاب الأطفال. جميع الحقوق محفوظة.</p>
+    </footer>
+    <script src="main.js"></script>
+ </body>
+</html>
